@@ -890,3 +890,12 @@ body.com-abertura { overflow: hidden; }
 
 /* v25 · reunião por semana: semana corrente sem registro ainda */
 .reuniao-aberta { fill: var(--card); stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 2 2; }
+
+/* v26 · ranking: aviso de política com pouco tempo no ar na data do relatório */
+.rk-recente {
+  flex-shrink: 0; font-style: normal; font-size: .64rem; font-weight: 700; letter-spacing: .02em;
+  padding: .08rem .45rem; border-radius: 999px; background: rgba(0,96,120,.12); color: var(--water); white-space: nowrap;
+}
+#secao-ranking .rk-nome strong { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#secao-ranking .rk-nome span { flex-shrink: 100; }
+#secao-ranking .rk-recente { flex-shrink: 0; }

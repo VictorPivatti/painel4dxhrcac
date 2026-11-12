@@ -39,24 +39,33 @@
     { "nome": "Código de Conduta Ética", "setor": "Comitê de Compliance" }
   ],
   "adesaoTreinamento": {
-    "Suprimentos": 11.9,
-    "Gestão de Contratos": 15.1,
-    "Controle Interno": 10.0,
-    "Comunicação e Marketing": 12.4,
-    "Orçamento e Custos": 13.3,
-    "Gestão de Projetos": 18.4,
-    "Infraestrutura": 9.9,
-    "Planejamento Estratégico": 5.8,
-    "Política da Qualidade": 18.2,
-    "Gestão do Cuidado": 4.7
+    "Segurança e Gestão da Informação": 21.9,
+    "Suprimentos": 25.0,
+    "Gestão de Contratos": 24.3,
+    "Controle Interno": 23.0,
+    "Accountability": 15.1,
+    "Gestão de Pessoas": 10.4,
+    "Comunicação e Marketing": 22.1,
+    "Ensino e Pesquisa": 22.0,
+    "Orçamento e Custos": 22.4,
+    "Gestão de Projetos": 24.5,
+    "Gestão Ambiental": 10.8,
+    "Infraestrutura": 20.7,
+    "Responsabilidade Social e Relações Institucionais": 11.4,
+    "Planejamento Estratégico": 19.8,
+    "Política da Qualidade": 24.3,
+    "Gestão do Cuidado": 21.4,
+    "Política de Operações": 19.0
   },
   "adesaoInfo": {
     "abrangencia": "HRC I + HRC II",
     "fonte": "Humand",
-    "dataRelatorio": "30/09/2026",
+    "dataRelatorio": "06/11/2026",
+    "baseColaboradores": 1245,
+    "criterio": "status Finalizado (aprovado ou reprovado) / colaboradores ativos; cada pessoa contada uma vez, na unidade do seu setor",
     "meta": 90,
     "alerta": 70,
-    "mediaGeral": 12.0
+    "mediaGeral": 19.9
   },
   "semanas": [
     { "numero": 0, "inicio": "24/07/2026", "fim": "24/07/2026", "rotulo": "Semana 00 — Reunião de Abertura", "marco": true, "descricao": "Reunião de abertura dos Guardiões das Políticas Institucionais." },
@@ -135,7 +144,7 @@
     { "semana": 14, "politica": "Contábil e Financeira", "inicio": "", "status": "andamento", "reuniao": "Sim" },
     { "semana": 15, "politica": "Gestão de Pessoas", "inicio": "05/11/2026", "status": "concluido", "reuniao": "Não" },
     { "semana": 16, "politica": "Gestão Ambiental", "inicio": "30/10/2026", "status": "concluido", "reuniao": "Não" },
-    { "semana": 17, "politica": "Código de Conduta Ética", "inicio": "", "status": "nao", "reuniao": "Não" }
+    { "semana": 17, "politica": "Código de Conduta Ética", "inicio": "", "status": "andamento", "reuniao": "Não" }
   ],
   "_datasProvisorias": [
     { "politica": "Accountability", "inicio": "16/10/2026", "motivo": "liberada dentro da semana 12; dia exato a confirmar" },

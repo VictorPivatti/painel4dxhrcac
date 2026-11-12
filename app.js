@@ -724,15 +724,28 @@ function renderRanking(model) {
   const fmt = (n) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const media = info.mediaGeral != null ? info.mediaGeral : itens.reduce((s, x) => s + x.pct, 0) / itens.length;
   const medalhas = ["🥇", "🥈", "🥉"];
+  // Política liberada há pouco tempo na data do relatório: adesão baixa é esperada,
+  // não é desempenho ruim do setor. Sinaliza para a comparação ser justa.
+  const dataRel = parseDateBR(info.dataRelatorio);
+  const recente = (politica) => {
+    const l = model.linhasOrdenadas.find((x) => x.politica === politica);
+    const ini = l ? parseDateBR(l.inicio) : new Date(NaN);
+    if (Number.isNaN(ini.getTime()) || Number.isNaN(dataRel.getTime())) return "";
+    const dias = Math.round((dataRel - ini) / MS_DIA);
+    if (dias < 0 || dias >= 30) return "";
+    return `<em class="rk-recente" title="Liberada em ${l.inicio}; relatório de ${info.dataRelatorio}">${dias <= 1 ? "1 dia" : `${dias} dias`} no ar</em>`;
+  };
   document.getElementById("ranking-sub").textContent =
     `Percentual de colaboradores dos dois hospitais (${info.abrangencia}) que concluíram o treinamento de cada política. ${info.fonte}, ${info.dataRelatorio}.`;
   document.getElementById("rk-escala-eixo").innerHTML =
     `<span style="left:${media}%">média ${fmt(media)}%</span><span class="rk-escala-meta" style="left:${info.meta}%">meta ${info.meta}%</span><span style="left:100%">100%</span>`;
+  // Empates dividem a posição (e a medalha): posição = 1 + quantos têm valor maior
+  const posicao = (x) => 1 + itens.filter((y) => y.pct > x.pct).length;
   document.getElementById("ranking-lista").innerHTML = itens.map((x, i) => {
     const cls = x.pct >= info.meta ? "adesao-ok" : x.pct >= info.alerta ? "adesao-media" : "adesao-baixa";
     return `<li class="rk" style="--i:${i}">
-      <span class="rk-pos">${medalhas[i] || `${i + 1}º`}</span>
-      <div class="rk-nome" title="${x.politica} · ${model.politicaSetor.get(x.politica) || ""}"><strong>${x.politica}</strong><span>${model.politicaSetor.get(x.politica) || ""}</span></div>
+      <span class="rk-pos">${medalhas[posicao(x) - 1] || `${posicao(x)}º`}</span>
+      <div class="rk-nome" title="${x.politica} · ${model.politicaSetor.get(x.politica) || ""}"><strong>${x.politica}</strong>${recente(x.politica)}<span>${model.politicaSetor.get(x.politica) || ""}</span></div>
       <div class="rk-trilho" style="--meta:${info.meta};--media:${media}"><i class="${cls}-barra" style="--pct:${Math.min(100, x.pct)}"></i></div>
       <span class="rk-valor ${cls}">${fmt(x.pct)}%</span>
     </li>`;
