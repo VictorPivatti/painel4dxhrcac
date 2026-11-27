@@ -96,6 +96,8 @@ atualização semanal dos dados aparece para todo mundo na hora.
 index.html   estrutura da página
 style.css    estilos (paleta idêntica à do painel original)
 app.js       cálculos e renderização
+abertura.js  animação "Meta atingida!" (MCI ≥ meta; force com ?abertura)
+encerramento.js  animação "Missão cumprida!" com créditos aos setores (todas as políticas concluídas; force com ?encerramento)
 data.json    ← o único arquivo que precisa ser editado
 assets/      imagem do cabeçalho
 ```

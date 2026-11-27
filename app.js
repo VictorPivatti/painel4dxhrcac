@@ -560,7 +560,9 @@ function calcularVeredito(model) {
   const projecao = disseminadas + ritmoAtual * semanasRestantes;
 
   let tom, frase;
-  if (!faltam) {
+  if (disseminadas >= totalPoliticas) {
+    tom = "success"; frase = `Projeto concluído! ${disseminadas} de ${totalPoliticas} políticas disseminadas (100%).`;
+  } else if (!faltam) {
     tom = "success"; frase = `Meta atingida! ${disseminadas} de ${totalPoliticas} políticas disseminadas.`;
   } else if (naoConcluidas < faltam || !dias) {
     tom = "danger"; frase = "Meta em risco: não restam políticas ou dias suficientes para chegar aos 80%.";
@@ -609,7 +611,10 @@ function renderFesta(model) {
   if (!recentes.length && !metaBatida) { sec.hidden = true; return; }
   sec.hidden = false;
   sec.classList.toggle("festa-meta", metaBatida);
-  document.getElementById("festa-titulo").textContent = metaBatida
+  const concluido = model.disseminadas >= model.totalPoliticas;
+  document.getElementById("festa-titulo").textContent = concluido
+    ? `🏁 Projeto concluído: ${model.disseminadas} de ${model.totalPoliticas} políticas disseminadas`
+    : metaBatida
     ? `🏆 Meta de ${model.projeto.metaFinal}% atingida!`
     : `🎉 ${recentes.length === 1 ? "Concluída" : "Concluídas"} nos últimos 7 dias`;
   document.getElementById("festa-lista").innerHTML = recentes
@@ -895,7 +900,17 @@ async function main() {
     // o painel só anima depois que ela sai (senão animaria escondido atrás dela)
     const animar = () => { try { animarPainel(); } catch (e) { console.warn("Animações desativadas:", e); } };
     const m = modeloAtual;
-    if (m.mci >= m.projeto.metaFinal && typeof window.aberturaMeta === "function") {
+    const s18 = m.semanaByNumero.get(18);
+    if (m.disseminadas >= m.totalPoliticas && typeof window.encerramentoProjeto === "function") {
+      // Todas as políticas concluídas: encerramento com créditos aos setores guardiões
+      window.encerramentoProjeto({
+        total: m.totalPoliticas, disseminadas: m.disseminadas, reunioes: m.reunioesRealizadas,
+        abertura: m.projeto.abertura, entrega: s18 ? s18.inicio : m.projeto.prazo,
+        politicas: m.linhasOrdenadas.filter((l) => l.status === "concluido")
+          .map((l) => ({ nome: l.politica, setor: m.politicaSetor.get(l.politica) || "", data: l.inicio })),
+        capivara: iconeCapivara("concluida"),
+      }, animar);
+    } else if (m.mci >= m.projeto.metaFinal && typeof window.aberturaMeta === "function") {
       window.aberturaMeta({ mci: m.mci, meta: m.projeto.metaFinal, disseminadas: m.disseminadas, total: m.totalPoliticas, prazo: m.projeto.prazo }, animar);
     } else {
       document.documentElement.classList.remove("pre-abertura"); // meta não batida: mostra o painel já
