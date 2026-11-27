@@ -1024,3 +1024,6 @@ body.com-abertura { overflow: hidden; }
   .en-ondas { height: 6rem; }
   .en-pular { top: auto; bottom: .9rem; left: 0; right: 0; margin: 0 auto; width: max-content; }
 }
+
+/* v28 · Selo de projeto encerrado no cabeçalho */
+.badge-ok.badge-encerrado { background: rgba(255,216,77,.92); color: #00220a; border-color: rgba(255,216,77,.6); font-weight: 700; }

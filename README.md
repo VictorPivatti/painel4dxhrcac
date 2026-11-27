@@ -90,6 +90,13 @@ antiga que ficou no cache do navegador, mesmo com o arquivo novo publicado.
 O `data.json` não precisa disso: ele já é lido com `cache: "no-store"`, então a
 atualização semanal dos dados aparece para todo mundo na hora.
 
+## Encerramento do projeto
+
+`projeto.encerramento` (no `data.json`) é a data em que o painel congela. A partir
+dela, tudo o que depende de "hoje" (semana atual, dias até o prazo, marcador do rio,
+comemoração dos últimos 7 dias) passa a usar essa data, e o cabeçalho mostra
+"Projeto encerrado · retrato final". Para reabrir, basta apagar o campo.
+
 ## Estrutura dos arquivos
 
 ```

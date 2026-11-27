@@ -30,6 +30,16 @@ function parseDateBR(str) {
   return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? dt : new Date(NaN);
 }
 
+/* Data de referência: até o encerramento do projeto, é hoje. Depois dele, o
+   painel congela na data de encerramento (projeto.encerramento) e passa a
+   mostrar o retrato final, em vez de seguir contando dias e semanas. */
+let DATA_ENCERRAMENTO = new Date(NaN);
+function hojeReal() { const h = new Date(); h.setHours(0, 0, 0, 0); return h; }
+function projetoEncerrado() {
+  return !Number.isNaN(DATA_ENCERRAMENTO.getTime()) && hojeReal() >= DATA_ENCERRAMENTO;
+}
+function hojeRef() { return projetoEncerrado() ? new Date(DATA_ENCERRAMENTO) : hojeReal(); }
+
 function dataValida(str) {
   return !Number.isNaN(parseDateBR(str).getTime());
 }
@@ -58,8 +68,8 @@ function buildModel(data) {
   const isMarco = (numero) => !!semanaByNumero.get(numero)?.marco;
   const linhas = acoes.filter((a) => !isMarco(a.semana) && a.politica !== MARCO_LABEL);
 
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
+  DATA_ENCERRAMENTO = parseDateBR(projeto.encerramento);
+  const hoje = hojeRef();
 
   // --- Validação de datas: qualquer valor preenchido fora de dd/mm/aaaa é erro ---
   const datasInvalidas = linhas
@@ -315,12 +325,21 @@ function render(model) {
     ? `liberadas na semana prevista · atraso médio ${model.atrasoMedio} dias`
     : "liberadas na semana prevista";
 
-  document.getElementById("card-semana").textContent = model.semanaAtual
-    ? String(model.semanaAtual.numero).padStart(2, "0")
-    : "—";
-  document.getElementById("card-semana-hint").textContent = model.semanaAtual
-    ? `${model.semanaAtual.inicio} a ${model.semanaAtual.fim}`
-    : "fora do período";
+  const encerrado = projetoEncerrado();
+  document.getElementById("card-semana").textContent = encerrado
+    ? "Fim"
+    : model.semanaAtual ? String(model.semanaAtual.numero).padStart(2, "0") : "—";
+  document.getElementById("card-semana-hint").textContent = encerrado
+    ? `projeto encerrado em ${projeto.encerramento}`
+    : model.semanaAtual ? `${model.semanaAtual.inicio} a ${model.semanaAtual.fim}` : "fora do período";
+  // Selo do cabeçalho: deixa claro que o painel é o retrato final, não um acompanhamento parado
+  if (encerrado) {
+    const selo = document.getElementById("atualizado-em")?.parentElement;
+    if (selo) {
+      selo.textContent = `🏁 Projeto encerrado em ${projeto.encerramento} · retrato final`;
+      selo.classList.add("badge-encerrado");
+    }
+  }
   document.getElementById("card-reuniao").textContent = model.reunioes;
 
   // Próximas disseminações
@@ -546,7 +565,7 @@ function fmtNum1(n) { return n.toLocaleString("pt-BR", { minimumFractionDigits: 
 
 function calcularVeredito(model) {
   const { projeto, disseminadas, totalPoliticas } = model;
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = hojeRef();
   const prazo = parseDateBR(projeto.prazo);
   const inicio = parseDateBR(projeto.disseminacao);
   const metaQtd = Math.ceil((projeto.metaFinal / 100) * totalPoliticas - 1e-9);
@@ -587,7 +606,9 @@ function renderVeredito(model) {
   document.getElementById("vn-faltam-rot").textContent =
     v.faltam === 1 ? `política para os ${model.projeto.metaFinal}% (meta: ${v.metaQtd})` : `políticas para os ${model.projeto.metaFinal}% (meta: ${v.metaQtd})`;
   document.getElementById("vn-dias").textContent = v.dias;
-  document.getElementById("vn-dias-rot").textContent = `dias até ${model.projeto.prazo}`;
+  document.getElementById("vn-dias-rot").textContent = projetoEncerrado()
+    ? `dias restantes · encerrado em ${model.projeto.encerramento}`
+    : `dias até ${model.projeto.prazo}`;
   document.getElementById("vn-ritmo").textContent = v.faltam ? fmtNum1(v.ritmoNecessario) : "—";
   document.getElementById("vn-ritmo-rot").textContent = v.faltam
     ? `por semana necessárias · ritmo atual ${fmtNum1(v.ritmoAtual)}`
@@ -599,7 +620,7 @@ function renderVeredito(model) {
 function renderFesta(model) {
   const sec = document.getElementById("festa");
   if (!sec) return;
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = hojeRef();
   const recentes = model.linhasOrdenadas.filter((l) => {
     if (l.status !== "concluido") return false;
     const d = parseDateBR(l.inicio);
@@ -686,14 +707,18 @@ function renderRio(model) {
   }
 
   // Hoje e marcos
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = hojeRef();
   const th = Math.min(Math.max(hoje.getTime(), t0), t1);
   const xh = xDe(th).toFixed(1);
+  const encerrado = projetoEncerrado();
   const hojeTxt = `${String(hoje.getDate()).padStart(2, "0")}/${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+  // pílula sempre dentro do desenho, mesmo com o marcador colado na borda
+  const pilW = encerrado ? 104 : 64;
+  const pilX = Math.min(Math.max(2, xh - pilW / 2), W - pilW - 2);
   const marcadorHoje = `<g class="rio-hoje">
       <line x1="${xh}" y1="15" x2="${xh}" y2="${rioBase + 5}" class="rio-hoje-linha"/>
-      <rect x="${xh - 32}" y="0" width="64" height="18" rx="9" class="rio-hoje-pilula"/>
-      <text x="${xh}" y="13" text-anchor="middle" class="rio-hoje-txt">hoje ${hojeTxt}</text>
+      <rect x="${pilX}" y="0" width="${pilW}" height="18" rx="9" class="rio-hoje-pilula"/>
+      <text x="${pilX + pilW / 2}" y="13" text-anchor="middle" class="rio-hoje-txt">${encerrado ? "encerrado" : "hoje"} ${hojeTxt}</text>
     </g>`;
   const marco = (x, ico, txt, anc) => `<text x="${x}" y="${rioTopo - 5}" text-anchor="middle" class="rio-marco-ico">${ico}</text>
       <text x="${x}" y="${H - 4}" text-anchor="${anc}" class="rio-marco-txt">${txt}</text>`;
