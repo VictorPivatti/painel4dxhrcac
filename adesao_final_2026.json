@@ -1,0 +1,454 @@
+{
+  "_sobre": "Adesão final às Políticas AGIR 2026 no HRCAC, por política e unidade. Registro de encerramento da fase de adesão e linha de base para o 4DX de 2027. Transcrito da planilha 'Adesão às Políticas AGIR 2026 – HRCAC (HRC I e HRC II)'.",
+  "fonte": "Humand (planilha consolidada pela SEQUALI)",
+  "situacao": "fase de adesão encerrada",
+  "registradoEm": "11/12/2026",
+  "criterio": "Adesão = colaboradores com status Concluído (finalizado e aprovado) ÷ colaboradores atribuídos. Reprovados, em andamento e pendentes não contam.",
+  "atribuidosPorPolitica": {
+    "HRC I": 764,
+    "HRC II": 499,
+    "HRCAC": 1263
+  },
+  "semDadoNoRelatorio": [
+    "Código de Conduta Ética"
+  ],
+  "total": {
+    "HRC I": {
+      "atribuidos": 13752,
+      "concluidos": 2779,
+      "reprovados": 68,
+      "andamento": 110,
+      "pendentes": 10795,
+      "adesao": 20.2
+    },
+    "HRC II": {
+      "atribuidos": 8982,
+      "concluidos": 2042,
+      "reprovados": 20,
+      "andamento": 104,
+      "pendentes": 6816,
+      "adesao": 22.7
+    },
+    "HRCAC": {
+      "atribuidos": 22734,
+      "concluidos": 4821,
+      "adesao": 21.2
+    }
+  },
+  "politicas": [
+    {
+      "codigo": "POL 003",
+      "politica": "Segurança e Gestão da Informação",
+      "nomeNaPlanilha": "Política de Segurança da Informação",
+      "HRC I": {
+        "concluidos": 180,
+        "reprovados": 1,
+        "andamento": 9,
+        "pendentes": 574,
+        "adesao": 23.6
+      },
+      "HRC II": {
+        "concluidos": 123,
+        "reprovados": 2,
+        "andamento": 5,
+        "pendentes": 369,
+        "adesao": 24.6
+      },
+      "HRCAC": {
+        "concluidos": 303,
+        "adesao": 24.0
+      }
+    },
+    {
+      "codigo": "POL 004",
+      "politica": "Suprimentos",
+      "nomeNaPlanilha": "Política de Suprimentos",
+      "HRC I": {
+        "concluidos": 192,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 567,
+        "adesao": 25.1
+      },
+      "HRC II": {
+        "concluidos": 135,
+        "reprovados": 1,
+        "andamento": 4,
+        "pendentes": 359,
+        "adesao": 27.1
+      },
+      "HRCAC": {
+        "concluidos": 327,
+        "adesao": 25.9
+      }
+    },
+    {
+      "codigo": "POL 005",
+      "politica": "Gestão de Contratos",
+      "nomeNaPlanilha": "Política de Gestão de Contrato",
+      "HRC I": {
+        "concluidos": 180,
+        "reprovados": 2,
+        "andamento": 4,
+        "pendentes": 578,
+        "adesao": 23.6
+      },
+      "HRC II": {
+        "concluidos": 131,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 363,
+        "adesao": 26.3
+      },
+      "HRCAC": {
+        "concluidos": 311,
+        "adesao": 24.6
+      }
+    },
+    {
+      "codigo": "POL 006",
+      "politica": "Controle Interno",
+      "nomeNaPlanilha": "Política de Controle Interno",
+      "HRC I": {
+        "concluidos": 173,
+        "reprovados": 0,
+        "andamento": 7,
+        "pendentes": 584,
+        "adesao": 22.6
+      },
+      "HRC II": {
+        "concluidos": 122,
+        "reprovados": 0,
+        "andamento": 9,
+        "pendentes": 368,
+        "adesao": 24.4
+      },
+      "HRCAC": {
+        "concluidos": 295,
+        "adesao": 23.4
+      }
+    },
+    {
+      "codigo": "POL 007",
+      "politica": "Accountability",
+      "nomeNaPlanilha": "Política de Accountability",
+      "HRC I": {
+        "concluidos": 135,
+        "reprovados": 3,
+        "andamento": 2,
+        "pendentes": 624,
+        "adesao": 17.7
+      },
+      "HRC II": {
+        "concluidos": 96,
+        "reprovados": 2,
+        "andamento": 8,
+        "pendentes": 393,
+        "adesao": 19.2
+      },
+      "HRCAC": {
+        "concluidos": 231,
+        "adesao": 18.3
+      }
+    },
+    {
+      "codigo": "POL 008",
+      "politica": "Gestão de Pessoas",
+      "nomeNaPlanilha": "Política de Gestão de Pessoas",
+      "HRC I": {
+        "concluidos": 134,
+        "reprovados": 1,
+        "andamento": 6,
+        "pendentes": 623,
+        "adesao": 17.5
+      },
+      "HRC II": {
+        "concluidos": 90,
+        "reprovados": 1,
+        "andamento": 12,
+        "pendentes": 396,
+        "adesao": 18.0
+      },
+      "HRCAC": {
+        "concluidos": 224,
+        "adesao": 17.7
+      }
+    },
+    {
+      "codigo": "POL 009",
+      "politica": "Comunicação e Marketing",
+      "nomeNaPlanilha": "Política de Comunicação e Marketing",
+      "HRC I": {
+        "concluidos": 163,
+        "reprovados": 0,
+        "andamento": 2,
+        "pendentes": 599,
+        "adesao": 21.3
+      },
+      "HRC II": {
+        "concluidos": 119,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 375,
+        "adesao": 23.8
+      },
+      "HRCAC": {
+        "concluidos": 282,
+        "adesao": 22.3
+      }
+    },
+    {
+      "codigo": "POL 010",
+      "politica": "Ensino e Pesquisa",
+      "nomeNaPlanilha": "Política Institucional de Ensino e Pesquisa",
+      "HRC I": {
+        "concluidos": 129,
+        "reprovados": 43,
+        "andamento": 10,
+        "pendentes": 582,
+        "adesao": 16.9
+      },
+      "HRC II": {
+        "concluidos": 107,
+        "reprovados": 1,
+        "andamento": 8,
+        "pendentes": 383,
+        "adesao": 21.4
+      },
+      "HRCAC": {
+        "concluidos": 236,
+        "adesao": 18.7
+      }
+    },
+    {
+      "codigo": "POL 011",
+      "politica": "Orçamento e Custos",
+      "nomeNaPlanilha": "Política de Orçamento e Custos",
+      "HRC I": {
+        "concluidos": 160,
+        "reprovados": 0,
+        "andamento": 8,
+        "pendentes": 596,
+        "adesao": 20.9
+      },
+      "HRC II": {
+        "concluidos": 129,
+        "reprovados": 0,
+        "andamento": 4,
+        "pendentes": 366,
+        "adesao": 25.9
+      },
+      "HRCAC": {
+        "concluidos": 289,
+        "adesao": 22.9
+      }
+    },
+    {
+      "codigo": "POL 012",
+      "politica": "Gestão de Projetos",
+      "nomeNaPlanilha": "Política de Gestão de Projetos",
+      "HRC I": {
+        "concluidos": 175,
+        "reprovados": 6,
+        "andamento": 6,
+        "pendentes": 577,
+        "adesao": 22.9
+      },
+      "HRC II": {
+        "concluidos": 124,
+        "reprovados": 3,
+        "andamento": 4,
+        "pendentes": 368,
+        "adesao": 24.8
+      },
+      "HRCAC": {
+        "concluidos": 299,
+        "adesao": 23.7
+      }
+    },
+    {
+      "codigo": "POL 013",
+      "politica": "Contábil e Financeira",
+      "nomeNaPlanilha": "Política Contábil e Financeira",
+      "HRC I": {
+        "concluidos": 93,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 666,
+        "adesao": 12.2
+      },
+      "HRC II": {
+        "concluidos": 61,
+        "reprovados": 0,
+        "andamento": 6,
+        "pendentes": 432,
+        "adesao": 12.2
+      },
+      "HRCAC": {
+        "concluidos": 154,
+        "adesao": 12.2
+      }
+    },
+    {
+      "codigo": "POL 014",
+      "politica": "Gestão Ambiental",
+      "nomeNaPlanilha": "Política de Gestão Ambiental",
+      "HRC I": {
+        "concluidos": 113,
+        "reprovados": 0,
+        "andamento": 4,
+        "pendentes": 647,
+        "adesao": 14.8
+      },
+      "HRC II": {
+        "concluidos": 122,
+        "reprovados": 1,
+        "andamento": 6,
+        "pendentes": 370,
+        "adesao": 24.4
+      },
+      "HRCAC": {
+        "concluidos": 235,
+        "adesao": 18.6
+      }
+    },
+    {
+      "codigo": "POL 015",
+      "politica": "Infraestrutura",
+      "nomeNaPlanilha": "Política de Infraestrutura",
+      "HRC I": {
+        "concluidos": 151,
+        "reprovados": 3,
+        "andamento": 6,
+        "pendentes": 604,
+        "adesao": 19.8
+      },
+      "HRC II": {
+        "concluidos": 113,
+        "reprovados": 4,
+        "andamento": 6,
+        "pendentes": 376,
+        "adesao": 22.6
+      },
+      "HRCAC": {
+        "concluidos": 264,
+        "adesao": 20.9
+      }
+    },
+    {
+      "codigo": "POL 016",
+      "politica": "Responsabilidade Social e Relações Institucionais",
+      "nomeNaPlanilha": "Política de Responsabilidade Social e Relações Institucionais",
+      "HRC I": {
+        "concluidos": 122,
+        "reprovados": 0,
+        "andamento": 10,
+        "pendentes": 632,
+        "adesao": 16.0
+      },
+      "HRC II": {
+        "concluidos": 96,
+        "reprovados": 0,
+        "andamento": 4,
+        "pendentes": 399,
+        "adesao": 19.2
+      },
+      "HRCAC": {
+        "concluidos": 218,
+        "adesao": 17.3
+      }
+    },
+    {
+      "codigo": "POL 017",
+      "politica": "Planejamento Estratégico",
+      "nomeNaPlanilha": "Política de Planejamento Estratégico",
+      "HRC I": {
+        "concluidos": 156,
+        "reprovados": 0,
+        "andamento": 7,
+        "pendentes": 601,
+        "adesao": 20.4
+      },
+      "HRC II": {
+        "concluidos": 110,
+        "reprovados": 0,
+        "andamento": 4,
+        "pendentes": 385,
+        "adesao": 22.0
+      },
+      "HRCAC": {
+        "concluidos": 266,
+        "adesao": 21.1
+      }
+    },
+    {
+      "codigo": "POL 018",
+      "politica": "Política da Qualidade",
+      "nomeNaPlanilha": "Política da Qualidade",
+      "HRC I": {
+        "concluidos": 177,
+        "reprovados": 9,
+        "andamento": 10,
+        "pendentes": 568,
+        "adesao": 23.2
+      },
+      "HRC II": {
+        "concluidos": 117,
+        "reprovados": 4,
+        "andamento": 3,
+        "pendentes": 375,
+        "adesao": 23.4
+      },
+      "HRCAC": {
+        "concluidos": 294,
+        "adesao": 23.3
+      }
+    },
+    {
+      "codigo": "POL 020",
+      "politica": "Gestão do Cuidado",
+      "nomeNaPlanilha": "Política de Gestão do Cuidado",
+      "HRC I": {
+        "concluidos": 169,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 590,
+        "adesao": 22.1
+      },
+      "HRC II": {
+        "concluidos": 115,
+        "reprovados": 0,
+        "andamento": 5,
+        "pendentes": 379,
+        "adesao": 23.0
+      },
+      "HRCAC": {
+        "concluidos": 284,
+        "adesao": 22.5
+      }
+    },
+    {
+      "codigo": "POL 029",
+      "politica": "Política de Operações",
+      "nomeNaPlanilha": "Política de Operações",
+      "HRC I": {
+        "concluidos": 177,
+        "reprovados": 0,
+        "andamento": 4,
+        "pendentes": 583,
+        "adesao": 23.2
+      },
+      "HRC II": {
+        "concluidos": 132,
+        "reprovados": 1,
+        "andamento": 6,
+        "pendentes": 360,
+        "adesao": 26.5
+      },
+      "HRCAC": {
+        "concluidos": 309,
+        "adesao": 24.5
+      }
+    }
+  ]
+}

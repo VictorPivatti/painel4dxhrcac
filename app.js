@@ -59,7 +59,7 @@ async function loadData() {
 }
 
 function buildModel(data) {
-  const { projeto, mesesEsperado, politicas, semanas, cronograma, acoes, adesaoTreinamento, adesaoInfo } = data;
+  const { projeto, mesesEsperado, politicas, semanas, cronograma, acoes, adesaoTreinamento, adesaoPorUnidade, adesaoInfo } = data;
   const metaInicial = projeto.metaInicial;
   const metaFinal = projeto.metaFinal;
   // Cada política vale 1/19 do índice; a meta de 80% equivale a 15,2 políticas.
@@ -229,6 +229,7 @@ function buildModel(data) {
     semanaByNumero,
     politicaSetor: new Map(politicas.map((p) => [p.nome, p.setor])),
     adesaoPorPolitica,
+    adesaoPorUnidade: adesaoPorUnidade || {},
     adesaoInfo: { meta: 90, alerta: 70, ...(adesaoInfo || {}) },
   };
 }
@@ -364,7 +365,7 @@ function render(model) {
   const fonteAdesao = document.getElementById("placar-fonte");
   if (fonteAdesao && model.adesaoInfo.dataRelatorio) {
     const ai = model.adesaoInfo;
-    fonteAdesao.textContent = `% Adesão: ${ai.abrangencia}, ${ai.fonte} em ${ai.dataRelatorio}` +
+    fonteAdesao.textContent = `% Adesão${ai.final ? " final (fase encerrada)" : ""}: ${ai.abrangencia}, ${ai.fonte} em ${ai.dataRelatorio}` +
       (ai.mediaGeral != null ? ` · média geral ${ai.mediaGeral.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}%` : "") +
       ` · meta ${ai.meta}% (amarelo a partir de ${ai.alerta}%).`;
   }
@@ -750,10 +751,17 @@ function renderRanking(model) {
   const itens = [...model.adesaoPorPolitica].map(([politica, pct]) => ({ politica, pct })).sort((a, b) => b.pct - a.pct);
   if (!itens.length) { sec.hidden = true; return; }
   sec.hidden = false;
+  sec.classList.toggle("rk-final", !!info.final);
 
   const fmt = (n) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const media = info.mediaGeral != null ? info.mediaGeral : itens.reduce((s, x) => s + x.pct, 0) / itens.length;
-  const medalhas = ["🥇", "🥈", "🥉"];
+  // Na adesão final, longe da meta, medalha soaria como comemoração: só a posição.
+  const medalhas = info.final ? [] : ["🥇", "🥈", "🥉"];
+  const unid = (politica) => {
+    const u = model.adesaoPorUnidade[politica];
+    if (!u) return "";
+    return `<em class="rk-unid">HRC I ${fmt(u["HRC I"])}% · HRC II ${fmt(u["HRC II"])}%</em>`;
+  };
   // Política liberada há pouco tempo na data do relatório: adesão baixa é esperada,
   // não é desempenho ruim do setor. Sinaliza para a comparação ser justa.
   const dataRel = parseDateBR(info.dataRelatorio);
@@ -762,11 +770,13 @@ function renderRanking(model) {
     const ini = l ? parseDateBR(l.inicio) : new Date(NaN);
     if (Number.isNaN(ini.getTime()) || Number.isNaN(dataRel.getTime())) return "";
     const dias = Math.round((dataRel - ini) / MS_DIA);
-    if (dias < 0 || dias >= 30) return "";
+    if (info.final || dias < 0 || dias >= 30) return ""; // na adesão final a data é de recebimento, não de extração
     return `<em class="rk-recente" title="Liberada em ${l.inicio}; relatório de ${info.dataRelatorio}">${dias <= 1 ? "1 dia" : `${dias} dias`} no ar</em>`;
   };
-  document.getElementById("ranking-sub").textContent =
-    `Percentual de colaboradores dos dois hospitais (${info.abrangencia}) que concluíram o treinamento de cada política. ${info.fonte}, ${info.dataRelatorio}.`;
+  document.getElementById("ranking-sub").textContent = info.final
+    ? `Colaboradores com o treinamento concluído e aprovado ÷ colaboradores atribuídos, por política (${info.abrangencia}). ${info.fonte}, dados finais recebidos em ${info.dataRelatorio}.`
+    : `Percentual de colaboradores dos dois hospitais (${info.abrangencia}) que concluíram o treinamento de cada política. ${info.fonte}, ${info.dataRelatorio}.`;
+  renderAdesaoFinal(model, fmt);
   document.getElementById("rk-escala-eixo").innerHTML =
     `<span style="left:${media}%">média ${fmt(media)}%</span><span class="rk-escala-meta" style="left:${info.meta}%">meta ${info.meta}%</span><span style="left:100%">100%</span>`;
   // Empates dividem a posição (e a medalha): posição = 1 + quantos têm valor maior
@@ -775,7 +785,7 @@ function renderRanking(model) {
     const cls = x.pct >= info.meta ? "adesao-ok" : x.pct >= info.alerta ? "adesao-media" : "adesao-baixa";
     return `<li class="rk" style="--i:${i}">
       <span class="rk-pos">${medalhas[posicao(x) - 1] || `${posicao(x)}º`}</span>
-      <div class="rk-nome" title="${x.politica} · ${model.politicaSetor.get(x.politica) || ""}"><strong>${x.politica}</strong>${recente(x.politica)}<span>${model.politicaSetor.get(x.politica) || ""}</span></div>
+      <div class="rk-nome" title="${x.politica} · ${model.politicaSetor.get(x.politica) || ""}"><strong>${x.politica}</strong>${recente(x.politica)}${unid(x.politica)}<span>${model.politicaSetor.get(x.politica) || ""}</span></div>
       <div class="rk-trilho" style="--meta:${info.meta};--media:${media}"><i class="${cls}-barra" style="--pct:${Math.min(100, x.pct)}"></i></div>
       <span class="rk-valor ${cls}">${fmt(x.pct)}%</span>
     </li>`;
@@ -783,8 +793,42 @@ function renderRanking(model) {
 
   const semDado = model.linhasOrdenadas
     .filter((l) => l.status === "concluido" && !model.adesaoPorPolitica.has(l.politica)).map((l) => l.politica);
-  document.getElementById("ranking-nota").textContent = semDado.length
-    ? `Disseminadas sem dado no relatório: ${semDado.join(", ")}.` : "";
+  document.getElementById("ranking-nota").textContent = (semDado.length
+    ? `Disseminadas sem dado no relatório: ${semDado.join(", ")}. ` : "") +
+    (info.final ? "Esta adesão não era o indicador do MCI (que mediu a disseminação das 19 políticas) e fica registrada como linha de base para o 4DX 2027." : "");
+}
+
+/* Fase de adesão encerrada: resumo honesto no topo da seção de ranking,
+   com o total geral e cada unidade contra a meta oficial. */
+function renderAdesaoFinal(model, fmt) {
+  const info = model.adesaoInfo;
+  const box = document.getElementById("adesao-final");
+  if (!box) return;
+  if (!info.final || !info.unidades) { box.hidden = true; return; }
+  box.hidden = false;
+  document.getElementById("ranking-eyebrow").textContent = "🏅 Adesão ao treinamento · fase encerrada";
+  document.getElementById("ranking-titulo").textContent = `Adesão final: ${fmt(info.mediaGeral)}%, longe da meta de ${info.meta}%`;
+  const n = (v) => v.toLocaleString("pt-BR");
+  const bloco = (rotulo, pct, conc, atr) => {
+    const cls = pct >= info.meta ? "adesao-ok" : pct >= info.alerta ? "adesao-media" : "adesao-baixa";
+    return `<div class="af-item">
+      <span class="af-rotulo">${rotulo}</span>
+      <strong class="af-valor ${cls}">${fmt(pct)}%</strong>
+      <span class="af-conta">${n(conc)} de ${n(atr)} treinamentos atribuídos</span>
+    </div>`;
+  };
+  const u = info.unidades;
+  const ord = [...model.adesaoPorPolitica].sort((x, y) => y[1] - x[1]);
+  const [maior, menor] = [ord[0], ord[ord.length - 1]];
+  const lib = model.linhasOrdenadas.find((l) => l.politica === menor[0])?.inicio;
+  const leitura = `Nenhuma política passou de ${fmt(maior[1])}% (${maior[0]}). ` +
+    `Na prática, de cada 5 treinamentos atribuídos, cerca de 1 foi concluído e aprovado. ` +
+    `A menor adesão foi ${menor[0]} (${fmt(menor[1])}%)${lib ? `, liberada em ${lib}` : ""}.`;
+  box.innerHTML =
+    bloco("HRCAC (I + II)", info.mediaGeral, info.concluidos, info.atribuidos) +
+    bloco("HRC I", u["HRC I"].adesao, u["HRC I"].concluidos, u["HRC I"].atribuidos) +
+    bloco("HRC II", u["HRC II"].adesao, u["HRC II"].concluidos, u["HRC II"].atribuidos) +
+    `<p class="af-leitura">${leitura}</p>`;
 }
 
 /* ==========================================================================

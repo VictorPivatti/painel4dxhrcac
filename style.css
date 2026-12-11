@@ -1027,3 +1027,26 @@ body.com-abertura { overflow: hidden; }
 
 /* v28 · Selo de projeto encerrado no cabeçalho */
 .badge-ok.badge-encerrado { background: rgba(255,216,77,.92); color: #00220a; border-color: rgba(255,216,77,.6); font-weight: 700; }
+
+/* ==========================================================================
+   v29 · Adesão final (fase encerrada): resumo por unidade, alto contraste
+   ========================================================================== */
+.adesao-final {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+  margin: .8rem 0 .4rem; padding: .85rem 1rem; border-radius: .75rem;
+  background: #fff4f1; border: 2px solid var(--danger);
+}
+.af-item { display: flex; flex-direction: column; gap: .1rem; }
+.af-rotulo { font-size: .78rem; font-weight: 700; color: #1d2b24; text-transform: uppercase; letter-spacing: .03em; }
+.af-valor { font-size: 2rem !important; line-height: 1.05; }
+.af-conta { font-size: .78rem; color: #1d2b24; }
+.af-leitura { grid-column: 1 / -1; margin: .35rem 0 0; font-size: .86rem; font-weight: 600; color: #1d2b24; }
+#secao-ranking .rk-unid { font-style: normal; font-size: .72rem; font-weight: 600; color: #1d2b24; white-space: nowrap; }
+@media (max-width: 640px) {
+  .adesao-final { grid-template-columns: 1fr; }
+  .af-valor { font-size: 1.6rem !important; }
+}
+.adesao-final .adesao-baixa { color: #b01e19; }
+#secao-ranking.rk-final .rk-nome { flex-direction: column; align-items: flex-start; gap: 0; }
+#secao-ranking.rk-final .rk-nome > span { display: none; }
+#secao-ranking.rk-final .rk-nome strong { white-space: normal; overflow: visible; }
