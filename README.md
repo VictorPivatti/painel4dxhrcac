@@ -97,6 +97,22 @@ dela, tudo o que depende de "hoje" (semana atual, dias até o prazo, marcador do
 comemoração dos últimos 7 dias) passa a usar essa data, e o cabeçalho mostra
 "Projeto encerrado · retrato final". Para reabrir, basta apagar o campo.
 
+## Adesão final (fase encerrada em dez/2026)
+
+A adesão aos treinamentos não era o indicador do MCI (que mediu a disseminação das 19
+políticas). Ela foi acompanhada à parte e, com a fase encerrada, ficou registrada como
+retrato final e linha de base para o 4DX de 2027:
+
+- `adesao_final_2026.json`: números completos por política e unidade (atribuídos,
+  concluídos, reprovados, em andamento, pendentes e % de adesão em HRC I, HRC II e total).
+- `data.json`: `adesaoTreinamento` (total por política), `adesaoPorUnidade` e `adesaoInfo`
+  (com `final: true`, que troca o título do ranking, tira as medalhas e mostra o resumo por unidade).
+
+Critério final: concluído (finalizado e aprovado) ÷ atribuídos. Resultado: **21,2%** no HRCAC
+(4.821 de 22.734), 20,2% no HRC I e 22,7% no HRC II, contra meta de 90%. O Código de Conduta
+Ética não veio no relatório. O retrato de 06/11/2026 usava outro critério (aprovados e reprovados
+sobre colaboradores ativos), então os dois não são comparáveis diretamente.
+
 ## Estrutura dos arquivos
 
 ```
@@ -106,6 +122,7 @@ app.js       cálculos e renderização
 abertura.js  animação "Meta atingida!" (MCI ≥ meta; force com ?abertura)
 encerramento.js  animação "Missão cumprida!" com créditos aos setores (todas as políticas concluídas; force com ?encerramento)
 data.json    ← o único arquivo que precisa ser editado
+adesao_final_2026.json  adesão final por política e unidade (base 2027)
 assets/      imagem do cabeçalho
 ```
 
